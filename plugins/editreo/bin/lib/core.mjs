@@ -46,6 +46,21 @@ async function api(path, init = {}) {
   return r;
 }
 
+// Style list from the server, so new styles show without a plugin update. Falls back to the last saved list, then to `local`.
+export async function serverStyles(local, timeout = 8000) {
+  const saved = join(HOME, "styles.json");
+  try {
+    const r = await fetch(API_BASE + "/v1/styles", { signal: AbortSignal.timeout(timeout) });
+    const { styles } = await r.json();
+    if (!r.ok || !Array.isArray(styles) || !styles.length) throw new Error("bad list");
+    writeJson(saved, styles);
+    return styles.map((s) => [s.id, s.name]);
+  } catch {
+    const s = readJson(saved);
+    return Array.isArray(s) && s.length ? s.map((x) => [x.id, x.name]) : Object.entries(local);
+  }
+}
+
 // Returns {ok, token, payload, offline?, error?}. Refreshes when the token has < 2 days left.
 export async function getToken({ key, force = false } = {}) {
   const saved = savedLicense() || {};

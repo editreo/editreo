@@ -4,7 +4,7 @@
 import { existsSync, symlinkSync } from "node:fs";
 import { join } from "node:path";
 import { STYLES } from "./lib/config.mjs";
-import { REMOTION_DIR, allowed, doctor, fetchPack, getToken, logout, savedLicense } from "./lib/core.mjs";
+import { REMOTION_DIR, allowed, doctor, fetchPack, getToken, logout, savedLicense, serverStyles } from "./lib/core.mjs";
 
 const [cmd, arg] = process.argv.slice(2);
 const out = (s) => process.stdout.write(s + "\n");
@@ -28,14 +28,15 @@ switch (cmd) {
   }
   case "list": {
     const t = savedLicense() ? await getToken() : null;
-    for (const [id, name] of Object.entries(STYLES)) {
+    for (const [id, name] of await serverStyles(STYLES)) {
       const mark = t?.ok ? (allowed(t.payload, id) ? "included" : "not in plan") : "activate first";
-      out(`${id.padEnd(16)} ${name.padEnd(20)} ${mark}`);
+      out(`${id.padEnd(22)} ${name.padEnd(20)} ${mark}`);
     }
     break;
   }
   case "fetch": {
-    if (!arg || !STYLES[arg]) fail(`Usage: editreo fetch <style>. Styles: ${Object.keys(STYLES).join(", ")}`);
+    // Any well-formed id: the server validates the style, so new styles work without a plugin update.
+    if (!/^[a-z0-9-]{2,40}$/.test(arg || "")) fail("Usage: editreo fetch <style>. Run editreo list to see the styles.");
     const r = await fetchPack(arg);
     if (!r.ok) fail(r.error);
     out(`PACK_DIR=${r.dir}`);
