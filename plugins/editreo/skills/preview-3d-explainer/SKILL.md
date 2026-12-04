@@ -1,6 +1,6 @@
 ---
 name: preview-3d-explainer
-description: Make a faceless 3D object explainer: one hero object that orbits, opens, cracks or explodes into labelled parts, with a narrator and typed captions. Editreo subscription style; use when the user asks for preview-3d-explainer or this look.
+description: "Make a faceless 3D object explainer: one hero object that orbits, opens, cracks or explodes into labelled parts, with a narrator and typed captions. Editreo subscription style; use when the user asks for preview-3d-explainer or this look."
 argument-hint: "[video file]"
 ---
 

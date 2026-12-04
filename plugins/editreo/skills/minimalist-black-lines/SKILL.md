@@ -1,6 +1,6 @@
 ---
 name: minimalist-black-lines
-description: Make a calm minimalist black lines animation: white steps rise on black, a dot hops up them and one quiet line of text, for habits and progress topics. Editreo subscription style; use when the user asks for minimalist-black-lines or this look.
+description: "Make a calm minimalist black lines animation: white steps rise on black, a dot hops up them and one quiet line of text, for habits and progress topics. Editreo subscription style; use when the user asks for minimalist-black-lines or this look."
 argument-hint: "[video file]"
 ---
 

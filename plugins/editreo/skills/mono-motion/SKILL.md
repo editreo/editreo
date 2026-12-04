@@ -1,6 +1,6 @@
 ---
 name: mono-motion
-description: Edit talking-head videos in the Mono Motion style: clean white iOS-style 9:16 reels with spring motion, toggles, phone screens and soft UI sounds. Editreo subscription style; use when the user asks for mono-motion or this look.
+description: "Edit talking-head videos in the Mono Motion style: clean white iOS-style 9:16 reels with spring motion, toggles, phone screens and soft UI sounds. Editreo subscription style; use when the user asks for mono-motion or this look."
 argument-hint: "[video file]"
 ---
 

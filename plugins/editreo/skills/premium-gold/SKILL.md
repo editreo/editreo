@@ -1,6 +1,6 @@
 ---
 name: premium-gold
-description: Edit talking-head videos in the Premium Gold style: luxury dark and gold 9:16 reels with floating smoked-glass cards, word-timed captions and sound design. Editreo subscription style; use when the user asks for premium-gold or this look.
+description: "Edit talking-head videos in the Premium Gold style: luxury dark and gold 9:16 reels with floating smoked-glass cards, word-timed captions and sound design. Editreo subscription style; use when the user asks for premium-gold or this look."
 argument-hint: "[video file]"
 ---
 

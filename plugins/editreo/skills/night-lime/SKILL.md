@@ -1,6 +1,6 @@
 ---
 name: night-lime
-description: Edit talking-head videos in the Night Lime style: bold black and lime 9:16 reels with a new animated scene for every idea, word-timed captions and sound. Editreo subscription style; use when the user asks for night-lime or this look.
+description: "Edit talking-head videos in the Night Lime style: bold black and lime 9:16 reels with a new animated scene for every idea, word-timed captions and sound. Editreo subscription style; use when the user asks for night-lime or this look."
 argument-hint: "[video file]"
 ---
 

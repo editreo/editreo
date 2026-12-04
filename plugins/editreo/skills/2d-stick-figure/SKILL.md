@@ -1,6 +1,6 @@
 ---
 name: 2d-stick-figure
-description: Make a faceless 2D stick figure cartoon explainer: 9:16 reels drawn in code with a bright cartoon world, a calm narrator, captions and cartoon sound effects. Editreo subscription style; use when the user asks for 2d-stick-figure or this look.
+description: "Make a faceless 2D stick figure cartoon explainer: 9:16 reels drawn in code with a bright cartoon world, a calm narrator, captions and cartoon sound effects. Editreo subscription style; use when the user asks for 2d-stick-figure or this look."
 argument-hint: "[video file]"
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: activate
-description: Activate an Editreo license key on this computer. Use when the user gives a key starting with ER- or asks to activate Editreo.
+description: "Activate an Editreo license key on this computer. Use when the user gives a key starting with ER- or asks to activate Editreo."
 argument-hint: "ER-XXXX-XXXX-XXXX-XXXX"
 disable-model-invocation: false
 ---

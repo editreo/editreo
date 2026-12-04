@@ -1,6 +1,6 @@
 ---
 name: cut-pauses
-description: Remove pauses and dead air from a talking video and nothing else: a clean, tight cut in one command. Editreo subscription style; use when the user asks for cut-pauses or this look.
+description: "Remove pauses and dead air from a talking video and nothing else: a clean, tight cut in one command. Editreo subscription style; use when the user asks for cut-pauses or this look."
 argument-hint: "[video file]"
 ---
 

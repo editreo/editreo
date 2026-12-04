@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Check, install and test everything Editreo needs for AI video editing on Windows or Mac - FFmpeg, yt-dlp, Whisper (transcripts and captions), Remotion, Hyperframes, Node.js and Python. Installs only what is missing. Use before the first edit on a computer, when the session note says tools are missing, or when the user asks to set up Editreo.
+description: "Check, install and test everything Editreo needs for AI video editing on Windows or Mac - FFmpeg, yt-dlp, Whisper (transcripts and captions), Remotion, Hyperframes, Node.js and Python. Installs only what is missing. Use before the first edit on a computer, when the session note says tools are missing, or when the user asks to set up Editreo."
 ---
 
 Set up everything needed for AI video editing on this computer: FFmpeg, yt-dlp, Whisper (for transcripts and captions), Remotion, Hyperframes, Node.js and Python.

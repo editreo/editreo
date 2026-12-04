@@ -1,6 +1,6 @@
 ---
 name: captions
-description: Add animated word-by-word captions to any talking video: pop, karaoke, clean or box style, accent colour and an optional hook title. Editreo subscription style; use when the user asks for captions or this look.
+description: "Add animated word-by-word captions to any talking video: pop, karaoke, clean or box style, accent colour and an optional hook title. Editreo subscription style; use when the user asks for captions or this look."
 argument-hint: "[video file]"
 ---
 

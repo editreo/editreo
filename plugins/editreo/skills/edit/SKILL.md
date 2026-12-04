@@ -1,6 +1,6 @@
 ---
 name: edit
-description: Edit a video in any Editreo style by name or id, including new styles added after this plugin version. Use when the user names an Editreo style that has no skill of its own, or asks to edit with Editreo in a given style.
+description: "Edit a video in any Editreo style by name or id, including new styles added after this plugin version. Use when the user names an Editreo style that has no skill of its own, or asks to edit with Editreo in a given style."
 argument-hint: "<style> [video file and request]"
 ---
 

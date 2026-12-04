@@ -1,6 +1,6 @@
 ---
 name: shorts
-description: Turn a long video or podcast into 3 vertical 9:16 Shorts that follow the speaker's face, picked from the strongest moments. Editreo subscription style; use when the user asks for shorts or this look.
+description: "Turn a long video or podcast into 3 vertical 9:16 Shorts that follow the speaker's face, picked from the strongest moments. Editreo subscription style; use when the user asks for shorts or this look."
 argument-hint: "[video file]"
 ---
 
