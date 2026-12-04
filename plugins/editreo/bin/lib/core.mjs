@@ -137,7 +137,7 @@ function run(cmd, args, shell = false) {
 const firstLine = (s) => (s || "").split(/\r?\n/)[0];
 
 const WIN = platform() === "win32";
-const LIBS = "faster-whisper onnxruntime opencv-python-headless scipy numpy pillow fonttools matplotlib yt-dlp";
+const LIBS = "faster-whisper onnxruntime opencv-python-headless scipy numpy pillow fonttools matplotlib yt-dlp edge-tts kokoro-onnx espeakng-loader soundfile";  // last four: narrators for the faceless styles (2026-12)
 // Mac: Homebrew's Python blocks plain pip installs, so Editreo keeps its own Python in ~/.editreo/py.
 const VENV_PY = join(HOME, "py", "bin", "python");
 // One shared Remotion + headless Chrome for every project; `editreo link` points a project's node_modules here.
