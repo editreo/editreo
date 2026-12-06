@@ -6,8 +6,8 @@ Editreo is a paid product. The styles need an Editreo subscription key from [edi
 
 ## How to use it
 
-1. Send `/editreo:activate ER-XXXX-XXXX-XXXX-XXXX` with the key from your welcome email.
-2. Send `/editreo:setup` once. It checks which video tools are missing and installs them.
+1. Send `/editreo:setup` once. It installs Node.js and any missing video tools.
+2. Send `/editreo:activate ER-XXXX-XXXX-XXXX-XXXX` with the key from your welcome email.
 3. Edit: `/editreo:neon-frame edit my-video.mp4`, or `/editreo:edit <style> <video>` for any style. `/editreo:styles` lists every style and whether your plan includes it.
 
 Claude shows a plan and a preview board first, and renders only after you approve. You ask for changes in plain words.
