@@ -1,6 +1,8 @@
 # Editreo for Claude Code
 
-Video editing styles for Claude Code by Marketing Musthak. Give Claude a raw talking-head video and get a finished 9:16 reel with captions, motion graphics and sound design. Editing runs on your own Windows or Mac computer with your own Claude plan. The styles need an Editreo subscription key.
+Video editing styles for Claude Code by Marketing Musthak. Give Claude a raw talking-head video and get a finished 9:16 reel with captions, motion graphics and sound design. Editing runs on your own Windows or Mac computer with your own Claude plan. The styles need an Editreo subscription key from [editreo.com](https://editreo.com).
+
+Website: [editreo.com](https://editreo.com) · Styles: [editreo.com/styles](https://editreo.com/styles/) · Setup guide: [Edit videos with Claude](https://editreo.com/guides/edit-videos-with-claude/)
 
 ## Install
 
