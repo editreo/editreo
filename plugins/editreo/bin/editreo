@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // Editreo CLI. On PATH inside Claude Code while the plugin is enabled.
-// editreo activate <key> | status | list | fetch <style> | doctor | link | logout
+// editreo activate <key> | status | list | fetch <style> | doctor | link | export <project> | logout
 import { existsSync, symlinkSync } from "node:fs";
 import { join } from "node:path";
 import { STYLES } from "./lib/config.mjs";
+import { exportProject, openIn } from "./lib/export.mjs";
 import { REMOTION_DIR, allowed, doctor, fetchPack, getToken, logout, savedLicense, serverStyles } from "./lib/core.mjs";
 
 const [cmd, arg] = process.argv.slice(2);
@@ -59,10 +60,33 @@ switch (cmd) {
     out(`linked node_modules -> ${join(REMOTION_DIR, "node_modules")}`);
     break;
   }
+  case "export": {
+    // editreo export <project folder> [--ref final.mp4] [--open premiere|aftereffects|davinci] [--fps n] [--out folder]
+    const a = process.argv.slice(3), flag = (n) => { const i = a.indexOf("--" + n); return i >= 0 ? a[i + 1] : undefined; };
+    if (!arg || arg.startsWith("--")) fail("Usage: editreo export <project folder> [--ref final.mp4] [--open premiere|aftereffects|davinci]");
+    const app = flag("open");
+    if (app && !["premiere", "aftereffects", "davinci"].includes(app)) fail("--open takes premiere, aftereffects or davinci");
+    const t = await getToken();
+    if (!t.ok) fail(t.error);
+    let r;
+    try { r = await exportProject(arg, { ref: flag("ref"), fps: Number(flag("fps")) || 0, out: flag("out"), name: flag("name") }); } catch (e) { fail(e.message); }
+    const n = r.tracks.reduce((s, x) => s + x.clips.length, 0);
+    out(`EXPORT_DIR=${r.out}`);
+    out(`${r.tracks.length} video tracks, ${n} clips, ${r.audio.length} sounds. ${r.w}x${r.h} at ${r.fps} fps.`);
+    out(`Premiere Pro / DaVinci Resolve: ${r.xml}`);
+    out(`After Effects: ${r.jsx}`);
+    if (r.check) out(r.check.flat ? "Exported as one exact finished clip (this style has no separate layers)." : r.check.ok ? `CHECK OK: layers stacked back match the finished video (average ${r.check.db.toFixed(1)} dB, worst frame ${r.check.min.toFixed(1)} dB).` : `CHECK FAILED: layers stacked back differ from the finished video (${r.check.db == null ? r.check.why : `average ${r.check.db.toFixed(1)} dB, worst frame ${r.check.min.toFixed(1)} dB`}).`);
+    for (const w of r.warn) out("NOTE: " + w);
+    if (app) {
+      const o = openIn(app, r, app === "davinci" ? doctor().py : null);
+      out((o.ok ? "OPENED: " : "OPEN FAILED: ") + o.msg);
+    }
+    break;
+  }
   case "logout":
     logout();
     out("License and downloaded styles removed from this computer.");
     break;
   default:
-    out("editreo activate <key> | status | list | fetch <style> | doctor | link | logout");
+    out("editreo activate <key> | status | list | fetch <style> | doctor | link | export <project> | logout");
 }

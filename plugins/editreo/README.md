@@ -12,6 +12,13 @@ Editreo is a paid product. The styles need an Editreo subscription key from [edi
 
 Claude shows a plan and a preview board first, and renders only after you approve. You ask for changes in plain words.
 
+When you approve the board, choose how to finish:
+
+- **Render with Claude**: the finished MP4.
+- **Render in your software**: Claude builds the edit inside Premiere Pro, After Effects or DaVinci Resolve on your computer (the app must be installed). Every layer is its own clip on its own track, at its exact time, with the original sounds at their exact levels.
+
+You can also get the project file after a Claude render. Ask "export it for Premiere" (or After Effects, DaVinci). The export is checked frame by frame against the finished video before you get it. Styles built on Remotion export as one exact finished clip with its sound.
+
 ## What the plugin runs, sends and installs
 
 We want you to know exactly what happens on your computer.
@@ -27,7 +34,7 @@ We want you to know exactly what happens on your computer.
 
 **Code that runs**
 
-- `bin/editreo`, a small Node.js command-line tool (readable source in this folder): `activate`, `status`, `list`, `doctor`, `link`, `logout` and the pack download.
+- `bin/editreo`, a small Node.js command-line tool (readable source in this folder): `activate`, `status`, `list`, `doctor`, `link`, `export`, `logout` and the pack download. `export` renders your project's layers, writes a Premiere Pro / DaVinci Resolve timeline (XML), an After Effects script and a DaVinci script into your project folder, and with `--open` starts the app you chose on your computer. It sends nothing anywhere.
 - The style packs' build scripts, which Claude runs in your own project folder to cut, caption, animate and render your video. Each pack script first checks that your Editreo license is valid.
 - Hooks (see below), all in `scripts/`.
 
