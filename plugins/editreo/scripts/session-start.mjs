@@ -1,5 +1,7 @@
 // SessionStart hook: one short status line for Claude. Never blocks the session.
 import { existsSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { delimiter, dirname, resolve } from "node:path";
 import { doctor, getToken, savedLicense, serverStyles } from "../bin/lib/core.mjs";
 import { STYLES } from "../bin/lib/config.mjs";
 
@@ -18,6 +20,13 @@ const updateCheck = (async () => {
 const newStyles = serverStyles(STYLES, 3000).then((all) => all.map(([id]) => id).filter((id) => !STYLES[id])).catch(() => []);
 
 const lines = [];
+// the `editreo` command is on PATH only when Claude loads Editreo as a plugin; the ZIP upload (cli/) and the local
+// install (~/.editreo/app, personal skills) need the full command
+{
+  const cli = fileURLToPath(new URL(existsSync(new URL("../bin/editreo", import.meta.url)) ? "../bin/editreo" : "../cli/editreo", import.meta.url));
+  const onPath = (process.env.PATH || "").split(delimiter).some((d) => d && resolve(d) === dirname(cli));
+  if (!onPath) lines.push(`Editreo: the editreo command is not on PATH in this install. Run every \`editreo ...\` command from the Editreo skills as: node "${cli}" ...`);
+}
 try {
   if (!savedLicense()) {
     lines.push("Editreo: not activated. If the user wants to edit a video with an Editreo style, ask for their license key and run `editreo activate <key>`.");
@@ -36,7 +45,10 @@ try {
 }
 try {
   const latest = await updateCheck;
-  if (latest) lines.push(`Editreo: version ${latest} is out. Tell the user once, in one line, to update Editreo (${CODEX ? "Settings > Plugins > Editreo > Upgrade" : "Code tab > Plugins > Editreo > Update"}); new styles already work now via /editreo:edit <style> <video>.`);
+  // the local install (no plugin system) updates itself the same way it was installed
+  const LOCAL = import.meta.url.includes("/.editreo/app/");
+  if (latest && LOCAL) lines.push(`Editreo: version ${latest} is out. Tell the user once, in one line, and offer to update: download https://github.com/editreo/editreo/archive/refs/heads/main.zip, unzip it to a temporary folder and run node "<that folder>/editreo-main/plugins/editreo/scripts/install-local.mjs". New styles already work now via /editreo:edit <style> <video>.`);
+  else if (latest) lines.push(`Editreo: version ${latest} is out. Tell the user once, in one line, to update Editreo (${CODEX ? "Settings > Plugins > Editreo > Upgrade" : "Code tab > Plugins > Editreo > Update"}); new styles already work now via /editreo:edit <style> <video>.`);
   const fresh = await newStyles;
   if (fresh.length) lines.push(`Editreo: new styles available via /editreo:edit <id>: ${fresh.join(", ")}.`);
 } catch {}
