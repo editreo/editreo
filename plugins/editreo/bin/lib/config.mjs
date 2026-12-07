@@ -18,6 +18,8 @@ export const STYLES = {
   "realestate-pink": "RealEstate Pink",
   "minimalist-black-lines": "Black Lines",
   "text-fx": "Text FX",
+  "cyan-pop": "Cyan Pop",
+  "serif-red": "Serif Red",
   captions: "Captions (bonus)",
   "cut-pauses": "Cut Pauses (bonus)",
   shorts: "Shorts (bonus)",
