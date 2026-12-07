@@ -17,6 +17,7 @@ export const STYLES = {
   "preview-3d-explainer": "3D Explainer",
   "realestate-pink": "RealEstate Pink",
   "minimalist-black-lines": "Black Lines",
+  "text-fx": "Text FX",
   captions: "Captions (bonus)",
   "cut-pauses": "Cut Pauses (bonus)",
   shorts: "Shorts (bonus)",
