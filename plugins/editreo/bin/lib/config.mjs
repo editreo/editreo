@@ -20,6 +20,7 @@ export const STYLES = {
   "text-fx": "Text FX",
   "cyan-pop": "Cyan Pop",
   "serif-red": "Serif Red",
+  "documentary-reel-1": "Documentary Reel",
   captions: "Captions (bonus)",
   "cut-pauses": "Cut Pauses (bonus)",
   shorts: "Shorts (bonus)",
