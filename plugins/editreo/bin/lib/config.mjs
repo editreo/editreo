@@ -21,6 +21,7 @@ export const STYLES = {
   "cyan-pop": "Cyan Pop",
   "serif-red": "Serif Red",
   "documentary-reel-1": "Documentary Reel",
+  "white-stack": "White Stack",
   captions: "Captions (bonus)",
   "cut-pauses": "Cut Pauses (bonus)",
   shorts: "Shorts (bonus)",
